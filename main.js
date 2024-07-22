@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl = "https://cdn.glitch.global/4ae5c157-47dd-4688-afdf-006929cf3c12/Rosas_V8_.glb?v=1720809237600";
+    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
 
     const model = await loadGLTF(modelUrl);
 
@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     anchor.group.add(model.scene);
     
     // Establecer la escala y posición para el modelo
-  model.scene.scale.set(1.5, 1.5, 1.5);
+  model.scene.scale.set(0.5, 0.5, 0.5);
     model.scene.position.set(0, 0, 0);
     model.scene.rotation.set(45, 0, 0);
 
