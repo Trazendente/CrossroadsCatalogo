@@ -27,9 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
 
     // Add lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 2);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 3);
     scene.add(ambientLight);
-    const pointLight = new THREE.PointLight(0xffffff, 1.5);
+    const pointLight = new THREE.PointLight(0xffffff, 2.5);
     pointLight.castShadow = false;
     pointLight.position.set(0, 10, 10);
     scene.add(pointLight);
@@ -47,8 +47,8 @@ document.addEventListener("DOMContentLoaded", () => {
     anchor.group.add(model.scene);
     
     // Establecer la escala y posición para el modelo
-  model.scene.scale.set(0.5, 0.5, 0.5);
-    model.scene.position.set(0, 0, 0);
+  model.scene.scale.set(0.2, 0.2, 0.2);
+    model.scene.position.set(0.3, 0, 0);
     model.scene.rotation.set(45, 0, 0);
 
     anchor.onTargetFound = () => {
