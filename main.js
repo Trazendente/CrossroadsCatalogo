@@ -1,4 +1,6 @@
 // Desarrollado por Trazendente Studio Interactivo
+
+
 import { loadGLTF } from "./loader.js";
 const THREE = window.MINDAR.IMAGE.THREE;
 
