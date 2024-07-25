@@ -1,6 +1,4 @@
 // Desarrollado por Trazendente Studio Interactivo
-
-
 import { loadGLTF } from "./loader.js";
 const THREE = window.MINDAR.IMAGE.THREE;
 
@@ -49,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     anchor.group.add(model.scene);
     
     // Establecer la escala y posición para el modelo
-  model.scene.scale.set(0.2, 0.2, 0.2);
+    model.scene.scale.set(0.2, 0.2, 0.2);
     model.scene.position.set(0.3, 0, 0);
     model.scene.rotation.set(45, 0, 0);
 
@@ -75,6 +73,9 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     await mindarThree.start();
+
+    // Ocultar el texto de carga una vez que se ha iniciado la experiencia
+    document.getElementById("loadingText").style.display = "none";
 
     // Animation loop
     const clock = new THREE.Clock();
@@ -115,4 +116,3 @@ document.addEventListener("DOMContentLoaded", () => {
     touchStartY = touchEndY;
   });
 });
-

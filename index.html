@@ -1,5 +1,4 @@
 <!-- Desarrollado por Trazendente Studio Interactivo-->
-<!-- Desarrollado por Trazendente Studio Interactivo-->
 <html>
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -103,7 +102,7 @@
         display: none;
       }
 
-        #startButton {
+      #startButton {
         background-color: #a62424;
         color: #ffffff;
         border: none;
@@ -122,34 +121,45 @@
         align-items: center;
         font-family: "Segoe", sans-serif;
       }
-#button1, #button2 {
-  display: none; /* Ocultos por defecto */
-  position: absolute;
-  top: 70%; /* Ajusta según tus necesidades */
-  width: 35%; /* Ajusta el ancho según tus necesidades */
-  height: 35%; /* Ajusta la altura según tus necesidades */
-  background-size: contain; /* Ajusta la imagen para que se vea completa */
-  background-position: center; /* Centra la imagen */
-  background-repeat: no-repeat; /* Evita que la imagen se repita */
-  border: none; /* Sin borde */
-  cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
-  z-index: 10; /* Asegura que el botón esté en el frente */
-  background-color: transparent; /* Fondo transparente */
-  outline: none; /* Sin borde al hacer clic */
-  -webkit-tap-highlight-color: transparent; /* Elimina la sombra gris al hacer clic en dispositivos táctiles */
-}
 
-#button1 {
-  right: 6%; /* Ajusta la posición derecha según tus necesidades */
-  background-image: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/antonia.png?v=1721778676808");
-}
+      #loadingText {
+        position: absolute;
+        bottom: 200px;
+        font-size: 24px;
+        color: #ffffff;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 10px;
+        border-radius: 5px;
+        display: none;
+      }
 
-#button2 {
-  left: 6%; /* Ajusta la posición izquierda según tus necesidades */
-  background-image: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/matilde.png?v=1721778677507");
-}
+      #button1,
+      #button2 {
+        display: none; /* Ocultos por defecto */
+        position: absolute;
+        top: 70%; /* Ajusta según tus necesidades */
+        width: 35%; /* Ajusta el ancho según tus necesidades */
+        height: 35%; /* Ajusta la altura según tus necesidades */
+        background-size: contain; /* Ajusta la imagen para que se vea completa */
+        background-position: center; /* Centra la imagen */
+        background-repeat: no-repeat; /* Evita que la imagen se repita */
+        border: none; /* Sin borde */
+        cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+        z-index: 10; /* Asegura que el botón esté en el frente */
+        background-color: transparent; /* Fondo transparente */
+        outline: none; /* Sin borde al hacer clic */
+        -webkit-tap-highlight-color: transparent; /* Elimina la sombra gris al hacer clic en dispositivos táctiles */
+      }
 
+      #button1 {
+        right: 6%; /* Ajusta la posición derecha según tus necesidades */
+        background-image: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/antonia.png?v=1721778676808");
+      }
 
+      #button2 {
+        left: 6%; /* Ajusta la posición izquierda según tus necesidades */
+        background-image: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/matilde.png?v=1721778677507");
+      }
     </style>
     <style>
       @font-face {
@@ -179,6 +189,7 @@
     ></audio>
 
     <button id="startButton" class="circle-button">INICIAR</button>
+    <div id="loadingText">Permite el acceso a cámara y mantén apuntada a tu tarjeta de CrossRoads</div>
 
     <button
       id="button1"
@@ -206,6 +217,7 @@
       document.getElementById("startButton").addEventListener("click", () => {
         backgroundAudio.volume = 0.5; // Establecer el volumen al 50%
         backgroundAudio.play();
+        document.getElementById("loadingText").style.display = "block"; // Mostrar el texto de carga
       });
     </script>
   </body>
