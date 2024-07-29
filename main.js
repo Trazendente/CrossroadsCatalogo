@@ -1,4 +1,3 @@
-// Desarrollado por Trazendente Studio Interactivo
 import { loadGLTF } from "./loader.js";
 const THREE = window.MINDAR.IMAGE.THREE;
 
@@ -41,6 +40,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
 
     const model = await loadGLTF(modelUrl);
+
+    // Ajustar el material del vidrio para asegurar transparencia y reflexión
+    model.scene.traverse((node) => {
+      if (node.isMesh && node.material) {
+        node.material.transparent = true;
+        node.material.opacity = 0.5; // Ajustar según sea necesario
+        node.material.refractionRatio = 0.98;
+        node.material.envMapIntensity = 1.0;
+      }
+    });
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
