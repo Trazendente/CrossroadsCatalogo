@@ -51,17 +51,17 @@ model.scene.traverse((node) => {
 
       node.material = new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
-        metalness: 0,
-        roughness: 0,
-        transmission: 1.0, // Activar transmisión para el efecto de vidrio
-        thickness: 0.1, // Ajustar el grosor del vidrio
+        metalness: 5,
+        roughness: 5,
+        transmission: 5.0, // Activar transmisión para el efecto de vidrio
+        thickness: 1, // Ajustar el grosor del vidrio
         envMap: envMap, // Añadir un mapa de entorno
         envMapIntensity: 1.0,
         transparent: true,
         opacity: 0.5, // Ajustar según sea necesario
-        reflectivity: 0.9,
+        reflectivity: 5,
         ior: 1.5, // Índice de refracción
-        refractionRatio: 0.98,
+        refractionRatio: 5,
         clearcoat: 1.0, // Añadir una capa transparente en la parte superior
         clearcoatRoughness: 0.1, // Hacer que la capa superior sea suave
       });
