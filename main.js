@@ -41,26 +41,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const model = await loadGLTF(modelUrl);
 
-    // Ajustar el material del vidrio para asegurar transparencia y reflexión
-    model.scene.traverse((node) => {
+ model.scene.traverse((node) => {
   if (node.isMesh && node.material) {
-    node.material = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      metalness: 0,
-      roughness: 1,
-      transmission: 1.0, // Activar transmisión para el efecto de vidrio
-      thickness: 0.5, // Ajustar el grosor del vidrio
-      envMap: new THREE.TextureLoader().load('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760'), // Añadir un mapa de entorno
-      envMapIntensity: 1.0,
-      transparent: true,
-      opacity: 0.8, // Ajustar según sea necesario
-      reflectivity: 0.9,
-      ior: 1.435, // Índice de refracción
-      refractionRatio: 0.98,
-    });
+    // Verificar si el nombre del material o alguna otra propiedad indica que es el vidrio
+    if (node.material.name.includes('Glass')) {
+      node.material = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        metalness: 0.5,
+        roughness: 0,
+        transmission: 1.0, // Activar transmisión para el efecto de vidrio
+        thickness: 0.5, // Ajustar el grosor del vidrio
+ 
+        transparent: true,
+        opacity: 0.5, // Ajustar según sea necesario
+        reflectivity: 0.9,
+        ior: 1.435, // Índice de refracción
+        refractionRatio: 0.98,
+      });
+    }
   }
 });
-
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
