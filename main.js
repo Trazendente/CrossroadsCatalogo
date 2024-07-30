@@ -48,6 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
         node.material.opacity = 0.5; // Ajustar según sea necesario
         node.material.refractionRatio = 0.98;
         node.material.envMapIntensity = 1.0;
+        node.material.envMap = new THREE.TextureLoader().load('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760'); // Añadir un mapa de entorno si es necesario
+        node.material.alphaTest = 0.8; // Ajustar para asegurar la transparencia
       }
     });
 
