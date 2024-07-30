@@ -26,9 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
 
     // Add lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1);
     scene.add(ambientLight);
-    const pointLight = new THREE.PointLight(0xffffff, 0.1);
+    const pointLight = new THREE.PointLight(0xffffff, 0.5);
     pointLight.castShadow = false;
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V14_anim.glb?v=1722349400327";
+    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
 
     const model = await loadGLTF(modelUrl);
 
@@ -45,19 +45,14 @@ model.scene.traverse((node) => {
   if (node.isMesh && node.material) {
     // Verificar si el nombre del material o alguna otra propiedad indica que es el vidrio
     if (node.material.name.includes('Winglass_auv')) {
-      const textureLoader = new THREE.TextureLoader();
-      const envMap = textureLoader.load('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760');
-      envMap.mapping = THREE.EquirectangularReflectionMapping;
-  node.material = new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
+      node.material = new THREE.MeshPhysicalMaterial({
+       color: 0xffffff,
         metalness: 0.5, // Valor de metallic en Blender
         roughness: 0.0, // Valor de roughness en Blender
-        transmission: 0.5, // Ajuste para evitar demasiada transparencia
+        transmission: 0.1, // Reducir la transmisión para menos transparencia
         thickness: 0.1, // Ajustar el grosor del vidrio
-        envMap: envMap, // Añadir un mapa de entorno
-        envMapIntensity: 1.0,
-        transparent: true,
-        opacity: 0.9, // Ajustar para mejorar la visibilidad
+        transparent: true, // Necesario para habilitar la transparencia
+        opacity: 0.9, // Aumentar la opacidad para mejorar la visibilidad
         reflectivity: 1.0, // Aproximación a specular
         ior: 1.5, // Índice de refracción
         clearcoat: 1.0, // Clearcoat
@@ -66,6 +61,7 @@ model.scene.traverse((node) => {
     }
   }
 });
+
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
