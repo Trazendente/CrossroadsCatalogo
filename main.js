@@ -37,21 +37,30 @@ document.addEventListener("DOMContentLoaded", () => {
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
+    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V14_anim.glb?v=1722349400327";
 
     const model = await loadGLTF(modelUrl);
 
     // Ajustar el material del vidrio para asegurar transparencia y reflexión
     model.scene.traverse((node) => {
-      if (node.isMesh && node.material) {
-        node.material.transparent = true;
-        node.material.opacity = 0.5; // Ajustar según sea necesario
-        node.material.refractionRatio = 0.98;
-        node.material.envMapIntensity = 1.0;
-        node.material.envMap = new THREE.TextureLoader().load('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760'); // Añadir un mapa de entorno si es necesario
-        node.material.alphaTest = 0.8; // Ajustar para asegurar la transparencia
-      }
+  if (node.isMesh && node.material) {
+    node.material = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      metalness: 0,
+      roughness: 1,
+      transmission: 1.0, // Activar transmisión para el efecto de vidrio
+      thickness: 0.5, // Ajustar el grosor del vidrio
+      envMap: new THREE.TextureLoader().load('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760'), // Añadir un mapa de entorno
+      envMapIntensity: 1.0,
+      transparent: true,
+      opacity: 0.8, // Ajustar según sea necesario
+      reflectivity: 0.9,
+      ior: 1.435, // Índice de refracción
+      refractionRatio: 0.98,
     });
+  }
+});
+
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
