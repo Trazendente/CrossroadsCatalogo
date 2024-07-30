@@ -26,9 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
 
     // Add lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
-    const pointLight = new THREE.PointLight(0xffffff, 0.5);
+    const pointLight = new THREE.PointLight(0xffffff, 0.1);
     pointLight.castShadow = false;
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
@@ -37,31 +37,10 @@ document.addEventListener("DOMContentLoaded", () => {
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V14_anim.glb?v=1722349400327";
+    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
 
     const model = await loadGLTF(modelUrl);
-const options = {
-  enableSwoopingCamera: false,
-  enableRotation: false,
-  color: 0xffffff,
-  metalness: 0,
-  roughness: 0.2,
-  transmission: 1,
-  ior: 1.5,
-  reflectivity: 0.5,
-  thickness: 2.5,
-  envMapIntensity: 1.5,
-  clearcoat: 1,
-  clearcoatRoughness: 0.1,
-  normalScale: 0.3,
-  clearcoatNormalScale: 0.2,
-  normalRepeat: 3,
-  // attenuationTint: 0xffffff,
-  // attenuationDistance: 0,
-  bloomThreshold: 0.85,
-  bloomStrength: 0.35,
-  bloomRadius: 0.33,
-};
+
 
 model.scene.traverse((node) => {
   if (node.isMesh && node.material) {
@@ -72,7 +51,7 @@ model.scene.traverse((node) => {
       map: map, // Mantener la textura original del material
       roughness: 0.2,
       metalness: 0.0,
-      transmission: 0.99,
+      transmission: 0.8,
       ior: 1.5,
       reflectivity: 0.5,
       thickness: 2.5,
