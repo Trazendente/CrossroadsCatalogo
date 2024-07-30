@@ -40,25 +40,57 @@ document.addEventListener("DOMContentLoaded", () => {
     const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V14_anim.glb?v=1722349400327";
 
     const model = await loadGLTF(modelUrl);
+const options = {
+  enableSwoopingCamera: false,
+  enableRotation: false,
+  color: 0xffffff,
+  metalness: 0,
+  roughness: 0.2,
+  transmission: 1,
+  ior: 1.5,
+  reflectivity: 0.5,
+  thickness: 2.5,
+  envMapIntensity: 1.5,
+  clearcoat: 1,
+  clearcoatRoughness: 0.1,
+  normalScale: 0.3,
+  clearcoatNormalScale: 0.2,
+  normalRepeat: 3,
+  // attenuationTint: 0xffffff,
+  // attenuationDistance: 0,
+  bloomThreshold: 0.85,
+  bloomStrength: 0.35,
+  bloomRadius: 0.33,
+};
 
 model.scene.traverse((node) => {
   if (node.isMesh && node.material) {
-    // Obtener las propiedades actuales del material
-    const { color, metalness, roughness, transparent, opacity } = node.material;
+    // Guardar el color y el mapa original del material
+    const { color, map, normalMap, clearcoatNormalMap } = node.material;
 
-    // Actualizar solo las propiedades físicas necesarias
-    node.material.metalness = 1.0; // Valor de metallic al máximo
-    node.material.roughness = 0.5; // Ajuste de roughness para mantener cierta suavidad
-    node.material.transmission = 0.0; // Eliminar la transmisión para reducir la transparencia
-    node.material.thickness = 0.1; // Ajustar el grosor del vidrio
-    node.material.transparent = false; // Desactivar la transparencia
-    node.material.opacity = 1.0; // Aumentar la opacidad al máximo
-    node.material.reflectivity = 1.0; // Aproximación a specular
-    node.material.ior = 1.5; // Índice de refracción
-    node.material.clearcoat = 1.0; // Clearcoat
-    node.material.clearcoatRoughness = 0.03; // Clearcoat Roughness
+    node.material = new THREE.MeshPhysicalMaterial({
+      color: options.color,
+      metalness: options.metalness,
+      roughness: options.roughness,
+      transmission: options.transmission,
+      ior: options.ior,
+      reflectivity: options.reflectivity,
+      thickness: options.thickness,
+      envMapIntensity: options.envMapIntensity,
+      clearcoat: options.clearcoat,
+      clearcoatRoughness: options.clearcoatRoughness,
+      normalScale: new THREE.Vector2(options.normalScale, options.normalScale),
+      clearcoatNormalScale: new THREE.Vector2(options.clearcoatNormalScale, options.clearcoatNormalScale),
+    });
+
+    // Restaurar el color y los mapas originales
+    node.material.color = color;
+    node.material.map = map;
+    node.material.normalMap = normalMap;
+    node.material.clearcoatNormalMap = clearcoatNormalMap;
   }
 });
+
 
 
     // Add anchor and model
