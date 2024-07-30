@@ -65,32 +65,25 @@ const options = {
 
 model.scene.traverse((node) => {
   if (node.isMesh && node.material) {
-    // Guardar el color y el mapa original del material
-    const { color, map, normalMap, clearcoatNormalMap } = node.material;
+    const { color, map } = node.material;
 
     node.material = new THREE.MeshPhysicalMaterial({
-      color: options.color,
-      metalness: options.metalness,
-      roughness: options.roughness,
-      transmission: options.transmission,
-      ior: options.ior,
-      reflectivity: options.reflectivity,
-      thickness: options.thickness,
-      envMapIntensity: options.envMapIntensity,
-      clearcoat: options.clearcoat,
-      clearcoatRoughness: options.clearcoatRoughness,
-      normalScale: new THREE.Vector2(options.normalScale, options.normalScale),
-      clearcoatNormalScale: new THREE.Vector2(options.clearcoatNormalScale, options.clearcoatNormalScale),
+      color: color, // Mantener el color original del material
+      map: map, // Mantener la textura original del material
+      roughness: 0.2,
+      metalness: 0.0,
+      transmission: 0.99,
+      ior: 1.5,
+      reflectivity: 0.5,
+      thickness: 2.5,
+      envMapIntensity: 1.5,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.1,
+      normalScale: new THREE.Vector2(0.3, 0.3),
+      clearcoatNormalScale: new THREE.Vector2(0.2, 0.2)
     });
-
-    // Restaurar el color y los mapas originales
-    node.material.color = color;
-    node.material.map = map;
-    node.material.normalMap = normalMap;
-    node.material.clearcoatNormalMap = clearcoatNormalMap;
   }
 });
-
 
 
     // Add anchor and model
