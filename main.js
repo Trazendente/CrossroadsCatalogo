@@ -37,34 +37,29 @@ document.addEventListener("DOMContentLoaded", () => {
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
+    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V14_anim.glb?v=1722349400327";
 
     const model = await loadGLTF(modelUrl);
 
-     model.scene.traverse((node) => {
-      if (node.isMesh && node.material) {
-        // Verificar si el nombre del material o alguna otra propiedad indica que es el vidrio
-        if (node.material.name.includes('Winglass_auv')) {
-          node.material = new THREE.MeshPhysicalMaterial({
-            color: 0xffffff,
-            metalness: 1.0, // Valor de metallic al máximo
-            roughness: 0.5, // Ajuste de roughness para mantener cierta suavidad
-            transmission: 0.1, // Ajuste para permitir algo de transparencia controlada
-            thickness: 0.1, // Ajustar el grosor del vidrio
-            transparent: true, // Necesario para habilitar la transparencia
-            opacity: 0.9, // Ajustar para mejorar la visibilidad pero mantener algo de transparencia
-            reflectivity: 1.0, // Aproximación a specular
-            ior: 1.5, // Índice de refracción
-            clearcoat: 1.0, // Clearcoat
-            clearcoatRoughness: 0.03, // Clearcoat Roughness
-          });
+model.scene.traverse((node) => {
+  if (node.isMesh && node.material) {
+    // Obtener las propiedades actuales del material
+    const { color, metalness, roughness, transparent, opacity } = node.material;
 
-          // Añadir propiedades adicionales para manejar mejor la transparencia
-          node.material.depthWrite = false;
-          node.material.depthTest = false;
-        }
-      }
-    });
+    // Actualizar solo las propiedades físicas necesarias
+    node.material.metalness = 1.0; // Valor de metallic al máximo
+    node.material.roughness = 0.5; // Ajuste de roughness para mantener cierta suavidad
+    node.material.transmission = 0.0; // Eliminar la transmisión para reducir la transparencia
+    node.material.thickness = 0.1; // Ajustar el grosor del vidrio
+    node.material.transparent = false; // Desactivar la transparencia
+    node.material.opacity = 1.0; // Aumentar la opacidad al máximo
+    node.material.reflectivity = 1.0; // Aproximación a specular
+    node.material.ior = 1.5; // Índice de refracción
+    node.material.clearcoat = 1.0; // Clearcoat
+    node.material.clearcoatRoughness = 0.03; // Clearcoat Roughness
+  }
+});
+
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
