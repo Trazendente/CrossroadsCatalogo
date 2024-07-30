@@ -30,14 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
     scene.add(ambientLight);
     const pointLight = new THREE.PointLight(0xffffff, 2.5);
     pointLight.castShadow = false;
-    pointLight.position.set(0, 10, 10);
+    pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
 
     const startButton = document.getElementById("startButton");
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V14_anim.glb?v=1722349400327";
+    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
 
     const model = await loadGLTF(modelUrl);
 
@@ -68,8 +68,6 @@ model.scene.traverse((node) => {
     }
   }
 });
-
-
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
     anchor.group.add(model.scene);
