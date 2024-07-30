@@ -37,31 +37,30 @@ document.addEventListener("DOMContentLoaded", () => {
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
+    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V14_anim.glb?v=1722349400327";
 
     const model = await loadGLTF(modelUrl);
 
-model.scene.traverse((node) => {
-  if (node.isMesh && node.material) {
-    // Verificar si el nombre del material o alguna otra propiedad indica que es el vidrio
-    if (node.material.name.includes('Winglass_auv')) {
-      node.material = new THREE.MeshPhysicalMaterial({
-       color: 0xffffff,
-        metalness: 0.5, // Valor de metallic en Blender
-        roughness: 0.0, // Valor de roughness en Blender
-        transmission: 0.1, // Reducir la transmisión para menos transparencia
-        thickness: 0.1, // Ajustar el grosor del vidrio
-        transparent: true, // Necesario para habilitar la transparencia
-        opacity: 0.9, // Aumentar la opacidad para mejorar la visibilidad
-        reflectivity: 1.0, // Aproximación a specular
-        ior: 1.5, // Índice de refracción
-        clearcoat: 1.0, // Clearcoat
-        clearcoatRoughness: 0.03, // Clearcoat Roughness
-      });
-    }
-  }
-});
-
+    model.scene.traverse((node) => {
+      if (node.isMesh && node.material) {
+        // Verificar si el nombre del material o alguna otra propiedad indica que es el vidrio
+        if (node.material.name.includes('Winglass_auv')) {
+          node.material = new THREE.MeshPhysicalMaterial({
+            color: 0xffffff,
+            metalness: 1.0, // Valor de metallic al máximo
+            roughness: 1.0, // Valor de roughness al máximo
+            transmission: 0.1, // Ajuste para permitir algo de transparencia controlada
+            thickness: 0.1, // Ajustar el grosor del vidrio
+            transparent: true, // Necesario para habilitar la transparencia
+            opacity: 0.95, // Ajustar para mejorar la visibilidad pero mantener algo de transparencia
+            reflectivity: 1.0, // Aproximación a specular
+            ior: 1.5, // Índice de refracción
+            clearcoat: 1.0, // Clearcoat
+            clearcoatRoughness: 0.03, // Clearcoat Roughness
+          });
+        }
+      }
+    });
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
