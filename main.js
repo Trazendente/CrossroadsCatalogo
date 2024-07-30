@@ -26,9 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
 
     // Add lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
     scene.add(ambientLight);
-    const pointLight = new THREE.PointLight(0xffffff, 0.5);
+    const pointLight = new THREE.PointLight(0xffffff, 0.1);
     pointLight.castShadow = false;
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
@@ -48,24 +48,25 @@ model.scene.traverse((node) => {
       const textureLoader = new THREE.TextureLoader();
       const envMap = textureLoader.load('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760');
       envMap.mapping = THREE.EquirectangularReflectionMapping;
-
-      node.material = new THREE.MeshPhysicalMaterial({
+  node.material = new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
-        metalness: 1,
-        roughness: 0.05,
-        transmission: 1.0, // Activar transmisión para el efecto de vidrio
-        thickness: 0.1, // Ajustar el grosor del vidrio 
-        opacity: 0.5, // Ajustar según sea necesario
-        reflectivity: 1,
+        metalness: 0.5, // Valor de metallic en Blender
+        roughness: 0.0, // Valor de roughness en Blender
+        transmission: 0.5, // Ajuste para evitar demasiada transparencia
+        thickness: 0.1, // Ajustar el grosor del vidrio
+        envMap: envMap, // Añadir un mapa de entorno
+        envMapIntensity: 1.0,
+        transparent: true,
+        opacity: 0.9, // Ajustar para mejorar la visibilidad
+        reflectivity: 1.0, // Aproximación a specular
         ior: 1.5, // Índice de refracción
-        refractionRatio: 5,
-        clearcoat: 1.0, // Añadir una capa transparente en la parte superior
-        clearcoatRoughness: 0.1 // Hacer que la capa superior sea suave
-  
+        clearcoat: 1.0, // Clearcoat
+        clearcoatRoughness: 0.03, // Clearcoat Roughness
       });
     }
   }
 });
+
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
     anchor.group.add(model.scene);
