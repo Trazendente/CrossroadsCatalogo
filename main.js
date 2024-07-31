@@ -18,8 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const mindarThree = new window.MINDAR.IMAGE.MindARThree({
       container: document.body,
-      imageTargetSrc:
-        "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/targets.mind?v=1721928505742",
+      imageTargetSrc: "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/targets.mind?v=1721928505742",
       uiScanning: "#scanning",
       uiLoading: "no",
     });
@@ -41,6 +40,40 @@ document.addEventListener("DOMContentLoaded", () => {
     const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1722436510965";
 
     const model = await loadGLTF(modelUrl);
+
+    // Debugging: List all child names
+    model.scene.traverse((child) => {
+      if (child.isMesh) {
+        console.log("Child name:", child.name);
+      }
+    });
+
+    // Set glass and liquid materials
+    model.scene.traverse((child) => {
+      if (child.isMesh) {
+        if (child.name.includes('Winglass_auv')) {  // Asegúrate de que el nombre de los objetos de vidrio contengan 'Glass'
+          console.log("Setting material for glass:", child.name);
+          child.material = new THREE.MeshPhysicalMaterial({
+            color: 0x008f39,
+            metalness: 1,
+            roughness: 0.1,
+            transmission: 1.0,
+            thickness: 1.0,
+            transparent: true,
+            opacity: 0.9,
+          });
+        } else if (child.name.includes('Winglass_auv.001')) {  // Asegúrate de que el nombre de los objetos de líquido contengan 'Liquid'
+          console.log("Setting material for liquid:", child.name);
+          child.material = new THREE.MeshStandardMaterial({
+            color: 0x008f39, // Ajusta el color del líquido según sea necesario
+            roughness: 0.1,
+            metalness: 0.0,
+            transparent: true,
+            opacity: 0.8,
+          });
+        }
+      }
+    });
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
