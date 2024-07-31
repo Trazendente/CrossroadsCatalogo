@@ -57,13 +57,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Load a single model
     const modelUrl =
-      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V14_anim.glb?v=1722349400327";
+      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V33_anim.glb?v=1722452724622";
 
     const model = await loadGLTF(modelUrl);
 
     // Añadir roughness y metalness al material
     model.scene.traverse((child) => {
-      if (child.isMesh && child.material.name === "Winglass_auv") {
+      if (child.isMesh && child.material.name === "Winglass_auv.004") {
         child.material.roughness = 0.9; // Ajusta este valor según sea necesario
         child.material.metalness = 0.9; // Ajusta este valor según sea necesario
             
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Establecer la escala y posición para el modelo
     model.scene.scale.set(0.1, 0.1, 0.1);
     model.scene.position.set(0, 0, 0);
-    model.scene.rotation.set(45, 0, 0);
+    model.scene.rotation.set(45, 180, 0);
 
     anchor.onTargetFound = () => {
       const mixer = new THREE.AnimationMixer(model.scene);
