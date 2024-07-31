@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Load a single model
     const modelUrl =
-      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V39_anim.glb?v=1722453707084";
+      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V42_anim.glb?v=1722454281889";
 
     const model = await loadGLTF(modelUrl);
 
@@ -76,9 +76,9 @@ document.addEventListener("DOMContentLoaded", () => {
     anchor.group.add(model.scene);
 
     // Establecer la escala y posición para el modelo
-    model.scene.scale.set(0.1, 0.1, 0.1);
+    model.scene.scale.set(0.2, 0.2, 0.2);
     model.scene.position.set(0, 0, 0);
-    model.scene.rotation.set(45, 180, 0);
+    model.scene.rotation.set(45, 0, 0);
 
     anchor.onTargetFound = () => {
       const mixer = new THREE.AnimationMixer(model.scene);
