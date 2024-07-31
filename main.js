@@ -1,6 +1,5 @@
 // Desarrollado por Trazendente Studio Interactivo
 import { loadGLTF } from "./loader.js";
-import { RGBELoader } from './RGBELoader.js';
 const THREE = window.MINDAR.IMAGE.THREE;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -27,20 +26,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
 
-    // Cargar el HDRI
-    const hdrLoader = new THREE.RGBELoader();
-    const hdrTexture = await hdrLoader.loadAsync('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760');
-
-    hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
-    scene.environment = hdrTexture;
-
-    // Add lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1);
+     const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
-    const pointLight = new THREE.PointLight(0xffffff, 2.5);
-    pointLight.castShadow = false;
-    pointLight.position.set(0, 10, 10);
-    scene.add(pointLight);
+
+    const directionalLight1 = new THREE.DirectionalLight(0xffffff, 0.8);
+    directionalLight1.position.set(10, 10, 10);
+    directionalLight1.castShadow = true;
+    scene.add(directionalLight1);
+
+    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.5);
+    directionalLight2.position.set(-10, 10, -10);
+    directionalLight2.castShadow = true;
+    scene.add(directionalLight2);
+
+    const pointLight1 = new THREE.PointLight(0xffffff, 0.5, 50);
+    pointLight1.position.set(0, 10, 10);
+    scene.add(pointLight1);
+
+    const pointLight2 = new THREE.PointLight(0xffffff, 0.5, 50);
+    pointLight2.position.set(0, -10, -10);
+    scene.add(pointLight2);
 
     const startButton = document.getElementById("startButton");
     startButton.style.display = "none";
