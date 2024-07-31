@@ -57,16 +57,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Load a single model
     const modelUrl =
-      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V19_anim.glb?v=1722444225458";
+      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V14_anim.glb?v=1722349400327";
 
     const model = await loadGLTF(modelUrl);
 
     // Añadir roughness y metalness al material
     model.scene.traverse((child) => {
-      if (child.isMesh && child.material.name === "Winglass_auv.004") {
+      if (child.isMesh && child.material.name === "Winglass_auv") {
         child.material.roughness = 0.9; // Ajusta este valor según sea necesario
         child.material.metalness = 0.9; // Ajusta este valor según sea necesario
-        child.material.ior = 1.5; // Ajusta este valor según sea necesario
+            
       }
     });
 
