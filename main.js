@@ -1,5 +1,6 @@
 // Desarrollado por Trazendente Studio Interactivo
 import { loadGLTF } from "./loader.js";
+import { RGBELoader } from './RGBELoader.js';
 const THREE = window.MINDAR.IMAGE.THREE;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -25,6 +26,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
+
+    // Cargar el HDRI
+    const hdrLoader = new THREE.RGBELoader();
+    const hdrTexture = await hdrLoader.loadAsync('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760');
+
+    hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
+    scene.environment = hdrTexture;
 
     // Add lights
     const ambientLight = new THREE.AmbientLight(0xffffff, 1);
