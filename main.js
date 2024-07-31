@@ -43,15 +43,17 @@ document.addEventListener("DOMContentLoaded", () => {
     model.scene.traverse((node) => {
       if (node.isMesh && node.material.name === "Winglass_auv") {
         node.material = new THREE.MeshPhysicalMaterial({
-          color: 0xffffff,
-          metalness: 0,
+          color: 0xd5d5d5,
+          metalness: 1,
           roughness: 0,
-          transmission: 1.0,
-          thickness: 1,
+          transmission: 0,
+          thickness: 0.1,
           envMapIntensity: 1.0,
           clearcoat: 1.0,
           clearcoatRoughness: 0.1,
           reflectivity: 1.0,
+          ior: 1.5,
+          side: THREE.DoubleSide,
         });
       }
     });
