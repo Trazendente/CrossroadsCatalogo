@@ -1,3 +1,5 @@
+
+import { RGBELoader } from "./RGBELoader.js";
 import { loadGLTF } from "./loader.js";
 const THREE = window.MINDAR.IMAGE.THREE;
 
@@ -33,13 +35,18 @@ document.addEventListener("DOMContentLoaded", () => {
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
 
+    // Load an environment HDR map
+    const rgbeLoader = new THREE.RGBELoader();
+    rgbeLoader.load('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760', function (texture) {
+      texture.mapping = THREE.EquirectangularReflectionMapping;
+      scene.environment = texture;
+    });
+
     const startButton = document.getElementById("startButton");
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl =
-      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
-
+    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
     const model = await loadGLTF(modelUrl);
 
     model.scene.traverse((node) => {
@@ -57,14 +64,15 @@ document.addEventListener("DOMContentLoaded", () => {
           thickness: 2.0,
           envMapIntensity: 1.0,
           clearcoat: 1.0,
-          clearcoatRoughness: 0.1,
+          clearcoatRoughness: 0.1
         });
       }
     });
+
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
     anchor.group.add(model.scene);
-
+    
     // Establecer la escala y posición para el modelo
     model.scene.scale.set(0.2, 0.2, 0.2);
     model.scene.position.set(0.3, 0, 0);
