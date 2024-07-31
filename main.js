@@ -41,25 +41,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const model = await loadGLTF(modelUrl);
     models.push(model);
-
-    // Find and modify the glass material
-    model.scene.traverse((node) => {
-      if (node.isMesh && node.material.name === "Winglass_auv") {
-        node.material = new THREE.MeshPhysicalMaterial({
-          color: 0xffffff,
-          metalness: 1,
-          roughness: 1,
-          transmission: 0.1, // Make the material see-through
-          opacity: 0.9,
-          transparent: true,
-          reflectivity: 0.1, // Reflective properties
-          ior: 1.5, // Index of Refraction
-          thickness: 5.0, // Thickness of the glass
-          specularIntensity: 1.0,
-          envMapIntensity: 1.0, // Intensity of the environment map reflections
-        });
-      }
+model.scene.traverse((node) => {
+  if (node.isMesh && node.material.name === "Winglass_auv") {
+    node.material = new THREE.MeshPhysicalMaterial({
+      color: 0xd5d5d5, // Color base del material
+      metalness: 1, // Comportamiento no metálico
+      roughness: 0, // Superficie completamente lisa y brillante
+      transmission: 0.01, // Completamente transparente
+      opacity: 2, // Ligera opacidad para un efecto de vidrio realista
+      reflectivity: 0.9, // Alta reflectividad para un efecto de vidrio realista
+      ior: 1.5, // Índice de refracción similar al vidrio
+      thickness: 1.0, // Grosor del vidrio
+      specularIntensity: 1.0, // Máxima intensidad de reflejos especulares
+      envMapIntensity: 1.0, // Máxima intensidad de reflejos del entorno
     });
+  }
+});
+
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
