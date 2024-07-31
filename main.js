@@ -1,5 +1,3 @@
-
-import { RGBELoader } from "./RGBELoader.js";
 import { loadGLTF } from "./loader.js";
 const THREE = window.MINDAR.IMAGE.THREE;
 
@@ -28,47 +26,39 @@ document.addEventListener("DOMContentLoaded", () => {
     const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
 
     // Add lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 3);
     scene.add(ambientLight);
-    const pointLight = new THREE.PointLight(0xffffff, 0.1);
+    const pointLight = new THREE.PointLight(0xffffff, 2.5);
     pointLight.castShadow = false;
-    pointLight.position.set(0, 0, 0);
+    pointLight.position.set(0, 10, 10);
     scene.add(pointLight);
-
-    // Load an environment HDR map
-    const rgbeLoader = new THREE.RGBELoader();
-    rgbeLoader.load('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760', function (texture) {
-      texture.mapping = THREE.EquirectangularReflectionMapping;
-      scene.environment = texture;
-    });
 
     const startButton = document.getElementById("startButton");
     startButton.style.display = "none";
 
     // Load a single model
     const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1721660684494";
+
     const model = await loadGLTF(modelUrl);
 
-    model.scene.traverse((node) => {
-      if (node.isMesh && node.material) {
-        const { color, map } = node.material;
-
-        node.material = new THREE.MeshPhysicalMaterial({
-          color: color, // Mantener el color original del material
-          map: map, // Mantener la textura original del material
-          roughness: 0.1,
-          metalness: 0.0,
-          transmission: 1.0,
-          ior: 1.5,
-          reflectivity: 1.0,
-          thickness: 2.0,
-          envMapIntensity: 1.0,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.1
-        });
-      }
+   // Ajustar el material del vidrio para asegurar transparencia y reflexión
+model.scene.traverse((node) => {
+  if (node.isMesh && node.material) {
+    node.material = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      metalness: 0,
+      roughness: 0,
+      transmission: 1.0, // Activar transmisión para el efecto de vidrio
+      thickness: 0.1, // Ajustar el grosor del vidrio
+      envMap: new THREE.RGBELoader().load('https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/autumn_field_puresky_1k.hdr?v=1722348869760'), // Añadir un mapa de entorno HDR
+      envMapIntensity: 1.0,
+      transparent: true,
+      opacity: 0.5, // Ajustar según sea necesario
+      reflectivity: 0.9,
+      ior: 1.5, // Índice de refracción
     });
-
+  }
+});
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
     anchor.group.add(model.scene);
