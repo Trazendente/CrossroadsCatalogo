@@ -1,3 +1,4 @@
+// Desarrollado por Trazendente Studio Interactivo
 import { loadGLTF } from "./loader.js";
 const THREE = window.MINDAR.IMAGE.THREE;
 
@@ -37,33 +38,9 @@ document.addEventListener("DOMContentLoaded", () => {
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V18_anim.glb?v=1722443347386";
+    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V19_anim.glb?v=1722444225458";
 
     const model = await loadGLTF(modelUrl);
-    models.push(model);
-
-   // Modify materials to make the glass look realistic
-model.scene.traverse((node) => {
-  if (node.isMesh && node.material.name === "Winglass_auv") {
-    node.material = new THREE.MeshPhysicalMaterial({
-      color: 0x008000,              // Color base del material
-      metalness: 0,                 // Nivel de metalización, 0 para no metálico
-      roughness: 0,                 // Nivel de rugosidad, 0 para completamente suave
-      transmission: 1.0,            // Nivel de transmisión, 1.0 para completamente transparente
-      thickness: 0.5,               // Grosor aparente del material
-      envMapIntensity: 1.0,         // Intensidad del mapa ambiental
-      clearcoat: 1.0,               // Nivel de revestimiento claro
-      clearcoatRoughness: 0.1,      // Rugosidad del revestimiento claro
-      reflectivity: 1.0,            // Nivel de reflectividad
-      ior: 1.5,                     // Índice de refracción
-      opacity: 1,                // Opacidad del material
-
-    });
-    // Asegurar que el culling esté desactivado
-    node.material.side = THREE.DoubleSide;
-  }
-});
-
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
