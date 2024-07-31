@@ -66,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (child.isMesh && child.material.name === "Winglass_auv.004") {
         child.material.roughness = 0.9; // Ajusta este valor según sea necesario
         child.material.metalness = 0.9; // Ajusta este valor según sea necesario
+         child.material.opacity = 0.5; // Ajusta este valor según sea necesario
             
       }
     });
