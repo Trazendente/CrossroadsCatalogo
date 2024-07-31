@@ -26,42 +26,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
 
-     const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    // Mejorar la iluminación para el modelo de vidrio
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
     scene.add(ambientLight);
 
-    const directionalLight1 = new THREE.DirectionalLight(0xffffff, 0.8);
-    directionalLight1.position.set(10, 10, 10);
+    const directionalLight1 = new THREE.DirectionalLight(0xffffff, 1.5);
+    directionalLight1.position.set(10, 15, 10);
     directionalLight1.castShadow = true;
     scene.add(directionalLight1);
 
-    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.5);
-    directionalLight2.position.set(-10, 10, -10);
+    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 1.3);
+    directionalLight2.position.set(-10, 15, -10);
     directionalLight2.castShadow = true;
     scene.add(directionalLight2);
 
-    const pointLight1 = new THREE.PointLight(0xffffff, 0.5, 50);
-    pointLight1.position.set(0, 10, 10);
+    const pointLight1 = new THREE.PointLight(0xffffff, 1.0, 50);
+    pointLight1.position.set(5, 10, 10);
     scene.add(pointLight1);
 
-    const pointLight2 = new THREE.PointLight(0xffffff, 0.5, 50);
-    pointLight2.position.set(0, -10, -10);
+    const pointLight2 = new THREE.PointLight(0xffffff, 1.0, 50);
+    pointLight2.position.set(-5, 10, -10);
     scene.add(pointLight2);
+
+    const pointLight3 = new THREE.PointLight(0xffffff, 0.8, 50);
+    pointLight3.position.set(0, 15, 0);
+    scene.add(pointLight3);
 
     const startButton = document.getElementById("startButton");
     startButton.style.display = "none";
 
     // Load a single model
-    const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V19_anim.glb?v=1722444225458";
+    const modelUrl =
+      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V19_anim.glb?v=1722444225458";
 
     const model = await loadGLTF(modelUrl);
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
     anchor.group.add(model.scene);
-    
+
     // Establecer la escala y posición para el modelo
     model.scene.scale.set(0.1, 0.1, 0.1);
-    model.scene.position.set(0.3, 0, 0);
+    model.scene.position.set(0, 0, 0);
     model.scene.rotation.set(45, 0, 0);
 
     anchor.onTargetFound = () => {
