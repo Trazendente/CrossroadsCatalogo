@@ -27,15 +27,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
 
     // Mejorar la iluminación para el modelo de vidrio
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 3);
     scene.add(ambientLight);
 
-    const directionalLight1 = new THREE.DirectionalLight(0xffffff, 1.5);
+    const directionalLight1 = new THREE.DirectionalLight(0xffffff, 3);
     directionalLight1.position.set(10, 15, 10);
     directionalLight1.castShadow = true;
     scene.add(directionalLight1);
 
-    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 1.3);
+    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 3);
     directionalLight2.position.set(-10, 15, -10);
     directionalLight2.castShadow = true;
     scene.add(directionalLight2);
@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Load a single model
     const modelUrl =
-      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V33_anim.glb?v=1722452724622";
+      "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V39_anim.glb?v=1722453707084";
 
     const model = await loadGLTF(modelUrl);
 
