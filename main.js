@@ -1,3 +1,4 @@
+// Desarrollado por Trazendente Studio Interactivo
 import { loadGLTF } from "./loader.js";
 const THREE = window.MINDAR.IMAGE.THREE;
 
@@ -40,26 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const modelUrl = "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/wine_V15_anim.glb?v=1722436510965";
 
     const model = await loadGLTF(modelUrl);
-    models.push(model);
-
-    // Modify materials to make the glass look realistic
-    model.scene.traverse((node) => {
-      if (node.isMesh && node.material.name === "Winglass_auv") {
-        node.material = new THREE.MeshPhysicalMaterial({
-          color: 0xd5d5d5,
-          metalness: 0,
-          roughness: 0,
-          transmission: 1.0,
-          thickness: 0.5,
-          envMapIntensity: 1.0,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.1,
-          reflectivity: 1.0,
-          ior: 1.5,
-          
-        });
-      }
-    });
 
     // Add anchor and model
     const anchor = mindarThree.addAnchor(0);
@@ -134,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // Actualizar las coordenadas de inicio del toque
     touchStartY = touchEndY;
   });
-});
-;
+});;
   });
 });
