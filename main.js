@@ -40,14 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
     directionalLight2.castShadow = true;
     scene.add(directionalLight2);
 
-    const pointLight1 = new THREE.PointLight(0xffffff, 1.0, 50);
-    pointLight1.position.set(5, 10, 10);
-    scene.add(pointLight1);
-
-    const pointLight2 = new THREE.PointLight(0xffffff, 1.0, 50);
-    pointLight2.position.set(-5, 10, -10);
-    scene.add(pointLight2);
-
     const pointLight3 = new THREE.PointLight(0xffffff, 0.8, 50);
     pointLight3.position.set(0, 15, 0);
     scene.add(pointLight3);
@@ -76,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
     anchor.group.add(model.scene);
 
     // Establecer la escala y posición para el modelo
-    model.scene.scale.set(0.2, 0.2, 0.2);
+    model.scene.scale.set(0.3, 0.3, 0.3);
     model.scene.position.set(0, 0, 0);
     model.scene.rotation.set(45, 0, 0);
 
