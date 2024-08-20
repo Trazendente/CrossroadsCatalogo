@@ -58,8 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (child.isMesh && child.material.name === "Winglass_auv.004") {
         child.material.roughness = 0.9; // Ajusta este valor según sea necesario
         child.material.metalness = 0.9; // Ajusta este valor según sea necesario
-         child.material.opacity = 0.5; // Ajusta este valor según sea necesario
-            
+        child.material.opacity = 0.5; // Ajusta este valor según sea necesario
       }
     });
 
@@ -83,6 +82,8 @@ document.addEventListener("DOMContentLoaded", () => {
       // Mostrar los botones cuando se encuentra el objetivo
       document.getElementById("button1").style.display = "block";
       document.getElementById("button2").style.display = "block";
+      document.getElementById("button3").style.display = "block";
+      document.getElementById("button4").style.display = "block";
     };
 
     anchor.onTargetLost = () => {
@@ -91,6 +92,8 @@ document.addEventListener("DOMContentLoaded", () => {
       // Ocultar los botones cuando se pierde el objetivo
       document.getElementById("button1").style.display = "none";
       document.getElementById("button2").style.display = "none";
+      document.getElementById("button3").style.display = "none";
+      document.getElementById("button4").style.display = "none";
     };
 
     await mindarThree.start();

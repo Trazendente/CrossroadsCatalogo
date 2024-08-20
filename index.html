@@ -136,12 +136,13 @@
       }
 
       #button1,
-      #button2 {
+      #button2, #button3,
+      #button4 {
         display: none; /* Ocultos por defecto */
         position: absolute;
         top: 70%; /* Ajusta según tus necesidades */
-        width: 35%; /* Ajusta el ancho según tus necesidades */
-        height: 35%; /* Ajusta la altura según tus necesidades */
+        width: 25%; /* Ajusta el ancho según tus necesidades */
+        height: 25%; /* Ajusta la altura según tus necesidades */
         background-size: contain; /* Ajusta la imagen para que se vea completa */
         background-position: center; /* Centra la imagen */
         background-repeat: no-repeat; /* Evita que la imagen se repita */
@@ -154,13 +155,22 @@
       }
 
       #button1 {
-        right: 6%; /* Ajusta la posición derecha según tus necesidades */
+        right: 4%; /* Ajusta la posición derecha según tus necesidades */
         background-image: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/antonia.png?v=1721778676808");
       }
 
       #button2 {
-        left: 6%; /* Ajusta la posición izquierda según tus necesidades */
+        left: 4%; /* Ajusta la posición izquierda según tus necesidades */
         background-image: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/matilde.png?v=1721778677507");
+      }
+       #button3 {
+        right: 25%; /* Ajusta la posición derecha según tus necesidades */
+        background-image: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/amelie.png?v=1724168830539");
+      }
+
+      #button4 {
+        left: 25%; /* Ajusta la posición izquierda según tus necesidades */
+        background-image: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/diana.png?v=1724168830956");
       }
     </style>
     <style>
@@ -169,11 +179,12 @@
         src: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/Rabbits-Dummy.ttf?v=1721662776103")
           format("truetype");
       }
-      
+
       @font-face {
-    font-family: "CustomFont";
-    src: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/Bogart-Regular-trial.ttf?v=1721938735339") format("truetype");
-  }
+        font-family: "CustomFont";
+        src: url("https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/Bogart-Regular-trial.ttf?v=1721938735339")
+          format("truetype");
+      }
     </style>
   </head>
   <body>
@@ -196,7 +207,9 @@
     ></audio>
 
     <button id="startButton" class="circle-button">INICIAR</button>
-    <div id="loadingText">Permite el acceso a cámara y mantén apuntada a tu tarjeta de CrossRoads</div>
+    <div id="loadingText">
+      Permite el acceso a cámara y mantén apuntada a tu tarjeta de CrossRoads
+    </div>
 
     <button
       id="button1"
@@ -205,6 +218,14 @@
     <button
       id="button2"
       onclick="window.location.href='https://purple-shelby-1.tiiny.site'"
+    ></button>
+    <button
+      id="button3"
+      onclick="window.location.href='URL_DE_TU_PAGINA3'"
+    ></button>
+    <button
+      id="button4"
+      onclick="window.location.href='URL_DE_TU_PAGINA4'"
     ></button>
 
     <script>
