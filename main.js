@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
     anchor.group.add(model.scene);
 
     // Establecer la escala y posición para el modelo
-    model.scene.scale.set(0.3, 0.3, 0.3);
+    model.scene.scale.set(0.2, 0.2, 0.2);
     model.scene.position.set(0, 0, 0);
     model.scene.rotation.set(45, 0, 0);
 
