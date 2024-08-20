@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const mindarThree = new window.MINDAR.IMAGE.MindARThree({
       container: document.body,
       imageTargetSrc:
-        "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/targets.mind?v=1721928505742",
+        "https://cdn.glitch.global/c489504b-bbab-4272-8eed-16ae205fefd8/targets.mind?v=1724170013351",
       uiScanning: "#scanning",
       uiLoading: "no",
     });
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
     anchor.group.add(model.scene);
 
     // Establecer la escala y posición para el modelo
-    model.scene.scale.set(0.2, 0.2, 0.2);
+    model.scene.scale.set(0.1, 0.1, 0.1);
     model.scene.position.set(0, 0, 0);
     model.scene.rotation.set(45, 0, 0);
 
